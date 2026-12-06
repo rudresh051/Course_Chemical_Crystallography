@@ -1332,8 +1332,7 @@ Provide an independently measured background.
 Check:
 
 $$
-I_{\text{corrected}}(i)
-=
+I_{\text{corrected}}(i) =
 I_{\text{sample}}(i)-I_{\text{background}}(i)
 $$
 
@@ -1446,8 +1445,7 @@ and performing:
 
 $$
 \boxed{
-I_{\text{corrected}}
-=
+I_{\text{corrected}} =
 I_{\text{measured}}-B
 }
 $$
