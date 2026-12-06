@@ -784,11 +784,8 @@ Suppose you already have a background file:
 Then:
 
 $$
-I_{\text{corrected}}(x)
-=
-I_{\text{sample}}(x)
--
-I_{\text{background}}(x)
+I_{\text{corrected}}(x) =
+I_{\text{sample}}(x) - I_{\text{background}}(x)
 $$
 
 point by point.
