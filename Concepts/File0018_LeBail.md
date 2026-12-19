@@ -1,8 +1,8 @@
-# **What is Le Bail method in XRD?
+# What is Le Bail method in XRD?
 
-I want you to understand not just what Le Bail does, but **why it was developed, what mathematical problem it solves, how it works internally, and how it differs from Rietveld refinement.**
+To understand not just what Le Bail does, but **why it was developed, what mathematical problem it solves, how it works internally, and how it differs from Rietveld refinement.**
 
-This is particularly important for your FC Cubic project because you're testing Le Bail refinement through GSAS-II and FullProf.
+This is particularly important for your project because you're testing Le Bail refinement through GSAS-II and FullProf.
 
 ## **1. First, understand what XRD actually measures**
 
@@ -10,9 +10,7 @@ Imagine you have a crystalline material, say **Lithium Fluoride (LiF)**.
 
 Inside LiF, atoms are arranged in a highly ordered, repeating three-dimensional structure.
 
-[File:Lithium-fluoride-xtal-unit-cell-with-axes-3D-bs.png - Wikimedia Commons](https://images.openai.com/static-rsc-4/JRUyqYMetDGjP1c4Gks8FbleIzKLQcMToAoeVKJdASyomGvaLIfyiWLbOgANVqA2tFogXakMK6qL6bavepev0fLW8kzY9DKFjdo1EzP51I1HjwRils5DpE0vkRixzfwrE-QV5D_aEw-ibWknHDyBCcrOTKPGX0TPySj3JeFeBgA?purpose=inline)
-
-[commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3ALithium-fluoride-xtal-unit-cell-with-axes-3D-bs.png?utm_source=chatgpt.com)
+![alt text](image-249.png)
 
 When we direct X-rays towards this material, the X-rays interact with the electrons surrounding the atoms.
 
@@ -24,18 +22,16 @@ $$ n\lambda=2d\sin\theta $$
 
 Where:
 
-- \\(n\\) = diffraction order.
-- \\(\lambda\\) = X-ray wavelength.
-- \\(d\\) = distance between crystal planes.
-- \\(\theta\\) = Bragg angle.
+- $n$ = diffraction order.
+- $\lambda$ = X-ray wavelength.
+- $d$ = distance between crystal planes.
+- $\theta$ = Bragg angle.
 
 The detector records the scattered intensity at different angles.
 
 The final result is an XRD diffraction pattern.
 
-[The Powder Diffraction Pattern | Springer Nature Link](https://images.openai.com/static-rsc-4/Px6QdupIFpc12H3Jm_89chR-M2gddZtGPXCZxCg4zzplE53fBs5RzyuTbJcZLVYwfKEFgNLSpm0O19sO9VXYbJscmTMpQ9xAMCFYQQybdpIpgQJHFibj_21uOgcnCQ8jUvw8VZLEdzfoIF-RLq7yg-lq5RBPHvBuKjo7N79l66o?purpose=inline)
-
-[link.springer.com](https://link.springer.com/chapter/10.1007/978-3-031-91504-8_8?utm_source=chatgpt.com)
+![alt text](image-250.png)
 
 **Important:** An XRD instrument does not directly give you the positions of individual atoms. It gives you a diffraction pattern containing information about the crystal structure.
 
@@ -80,9 +76,7 @@ For example:
 
 Imagine their peaks overlap.
 
-[DIFFRAC.EVA | Bruker](https://images.openai.com/static-rsc-4/XNBv97J_BpV2CQFXpUI9_v7EcoxQXI-CIkulCZDdyzXtZ1YNSUT5BIHjGlOorKvXGdFaRAO5mXB5blf-8AgR-ZKZOKg4qHe7kIipUfc3OjzK8a94SA10nkQ8SY6Op8eoosq7lzZ7SQ7k-NaWyWdIciz8saYCztz8jSDYXGGU4Fw?purpose=inline)
-
-[bruker.com](https://www.bruker.com/en/products-and-solutions/diffractometers-and-x-ray-microscopes/x-ray-diffractometers/diffrac-suite-software/diffrac-eva.html?utm_source=chatgpt.com)
+![alt text](image-251.png)
 
 The detector sees the combined intensity.
 
@@ -102,7 +96,7 @@ It becomes even more complicated when dozens or hundreds of reflections overlap.
 
 So, crystallographers needed a way to estimate the individual reflection intensities from the complete diffraction pattern.
 
-This is the problem that the Pawley and Le Bail methods address.
+**This is the problem that the Pawley and Le Bail methods address.**
 
 ## **4. What is the Le Bail method?**
 
@@ -234,11 +228,11 @@ Where:
 
 | Symbol           | Meaning                                         |
 | ---------------- | ----------------------------------------------- |
-| \\(I_K^{obs}\\)  | Extracted intensity of reflection K             |
-| \\(w\_{j,K}\\)   | Contribution of reflection K at profile point j |
-| \\(S_K^2\\)      | Current calculated intensity factor             |
-| \\(y_j^{obs}\\)  | Observed intensity at point j                   |
-| \\(y_j^{calc}\\) | Total calculated intensity at point j           |
+| $I_K^{obs}$  | Extracted intensity of reflection K             |
+| $w\_{j,K}$   | Contribution of reflection K at profile point j |
+| $S_K^2$      | Current calculated intensity factor             |
+| $y_j^{obs}$  | Observed intensity at point j                   |
+| $y_j^{calc}$ | Total calculated intensity at point j           |
 
 This is based on the Rietveld intensity-decomposition formula.
 
@@ -258,19 +252,10 @@ Eventually, the calculated diffraction profile becomes a closer match to the exp
 
 This is why Le Bail is called an iterative whole-pattern decomposition method.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.cambridge.org\&sz=32)
-
-Cambridge Core+2
 
 ## **6. What does the final Le Bail fit look like?**
 
-[(IUCr) BL-02: a versatile X-ray scattering and diffraction beamline for engineering applications at Indus-2 synchrotron source](https://images.openai.com/static-rsc-4/7TdCvwnoUaGHQI5KXleUoH90H9siY2LXjmkX1LPgrySkARaAAJqp_MbbMU9VbL6wcR56-WU23-Vh-uvfn1-EUGWsKSVU2XXolQFm7KPO_--EV8kyj-s_7927PHM4TWYMrU5uhHE1w3q2qp5X1We5CZ3nysDfY2x3ymmkV064dZ8?purpose=inline)
-
-[GSAS-II plots: start.gpx](https://images.openai.com/static-rsc-4/RSsNWYfmPrELZUzY1lp8GMxgGiqq_8KkElRa9pPOmQZ0-7g84F3sUh2s1zcpeh2OU2iNe4iB8g6geJB1DGsGT8CE_jMHLrStSuQcNDWZ3cOVTieg101oGi68LzJlY6yX3IaDRxiv78FeHjVv63J5-eDGqPOtK1LkioOn6z8LiN8?purpose=inline)
-
-[(IUCr) Line profile analysis of synchrotron X-ray diffraction data of iron powder with bimodal microstructural profile parameters](https://images.openai.com/static-rsc-4/nhgKJTfbcPp4v6dcKrfrZ2iMguRBONV0La2Oo_nDpLJQqiw_RWmTxDPQ6c3yS-rMCDEYNo0rf9wJovH7p-HMIgf77whJPTiSQLHEwpUHvjfui8i-fYL0ttGfq2T29zG95qvmRH_9xwza4Y0o8jXnimq80o6_hoF3JR3FA6Oqp0Y?purpose=inline)
-
-7
+![alt text](image-252.png)
 
 Typically, you will see:
 
@@ -295,8 +280,6 @@ It means that the calculated diffraction profile matches the observed profile re
 
 ## **7. Who was Le Bail?**
 
-[Untitled Document](https://images.openai.com/static-rsc-4/Zbg5f5fP1d1CPF3FeApLU8JzPc4QYepDPELRMWS83nhcfOTD1scIrum_DpBU7DeBLdG77BkoS6E2QBReA9BUyr5wq8FPJkXyxNArS7rRVvrjxIfD3edn-V7SWwqidYpZ2XWpxOhBUmoAk88N35YTbw21kgRHjq1nTk4osfemtN4?purpose=inline)
-
 **Armel Le Bail**
 
 French crystallographer associated with the development of the Le Bail whole-pattern decomposition method.
@@ -319,10 +302,6 @@ Le Bail's approach used the Rietveld intensity-decomposition formula but started
 
 That small algorithmic change was significant.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.cristal.org\&sz=32)
-
-cristal.org+2
-
 ## **8. Le Bail vs Rietveld vs Pawley**
 
 This distinction is extremely important for your testing work.
@@ -344,31 +323,13 @@ The fundamental difference:
 - **Le Bail:** Individual intensities are extracted iteratively using the Rietveld decomposition formula.
 - **Rietveld:** Individual reflection intensities are calculated using the crystal structure model, including atomic positions and other structural parameters.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.cambridge.org\&sz=32)
-
-Cambridge Core+2
-
-## **9. Why do we need Le Bail in your FC Cubic pipeline?**
+## **9. Why do we need Le Bail in your project pipeline?**
 
 Let's connect everything to your actual product.
 
-Your FC Cubic pipeline has several stages:
+Your project pipeline has several stages:
 
-**Experimental XRD data**
-
-.xy / .csv / .dat
-
-**Peak Listing**
-
-Detect diffraction peaks
-
-**Peak Indexing**
-
-DICVOL14 / TREOR90 / GSAS-II
-
-**Space Group Candidate Generation**
-
-**Le Bail / Pawley / Rietveld**
+![alt text](image-253.png)
 
 Whole-pattern fitting and/or structural refinement
 
@@ -398,7 +359,7 @@ Afterward, you can use the extracted intensity information as an input to subseq
 
 ## **10. What should you test as a QA engineer?**
 
-When you test Le Bail in FC Cubic, don't restrict yourself to checking whether the job completes successfully.
+When you test Le Bail in project, don't restrict yourself to checking whether the job completes successfully.
 
 Consider these scenarios:
 
